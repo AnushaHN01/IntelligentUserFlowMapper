@@ -1,0 +1,257 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #f3f4f6;
+  color: #0f172a;
+}
+
+/* ✅ CHANGED: added height: 100vh so the grid fills exactly the viewport, no page scroll */
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ✅ CHANGED: sidebar scrolls independently if form content overflows on small screens */
+.sidebar {
+  padding: 1.75rem 1.5rem;
+  background: #111827;
+  color: #f9fafb;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.app-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.crawl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+}
+
+.field-input {
+  border-radius: 0.5rem;
+  border: 1px solid #374151;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  background: #020617;
+  color: #f9fafb;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px #4f46e5;
+}
+
+.field-input--error {
+  border-color: #e53935;
+  outline-color: #e53935;
+}
+
+.inline-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.inline-fields .field {
+  flex: 1 1 0;
+}
+
+.primary-button {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary-button:not(:disabled):hover {
+  background: #4338ca;
+}
+
+.hint-text {
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* ✅ CHANGED: main-panel is now a flex column filling full height, no page-level scroll */
+.main-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 1.75rem 2rem;
+  overflow: hidden;
+}
+
+.panel-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+}
+
+.panel-meta {
+  font-size: 0.75rem;
+  color: #888;
+  margin: 0 0 1rem;
+  font-weight: 400;
+}
+
+/* ✅ CHANGED: panel-body grows to fill remaining height and hides its own overflow */
+/* scroll is handled by flows-container inside, not here */
+.panel-body {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  min-height: 0; /* required — without this flex children ignore overflow */
+  overflow: hidden;
+}
+
+.error-text {
+  color: #e53935;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  display: block;
+}
+
+.muted-text {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* ✅ CHANGED: flows-container now scrolls independently, not the whole page */
+.flows-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 6px; /* stops content jumping under scrollbar */
+}
+
+/* ✅ CHANGED: custom scrollbar — subtle, intentional, not browser-default chunky */
+.flows-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.flows-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.flows-container::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 3px;
+}
+
+.flows-container::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af;
+}
+
+.flow-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.flow-block {
+  min-width: 120px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  text-align: center;
+}
+
+.flow-block-label {
+  font-size: 0.85rem;
+  color: #111827;
+}
+
+/* ✅ CHANGED: added flow-block-badge style for the global nav indicator in FlowBlocks */
+.flow-block-badge {
+  font-size: 0.65rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #e8f0fe;
+  color: #4a6fa5;
+  margin-left: 4px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.flow-arrow {
+  color: #9ca3af;
+}
+
+/* ✅ CHANGED: loading-state styles for the two-line loading message in App.tsx */
+.loading-state p {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  /* ✅ CHANGED: single column on mobile, height auto so content can expand naturally */
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar {
+    height: auto;
+  }
+
+  .main-panel {
+    height: auto;
+    overflow: visible;
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .panel-body {
+    overflow: visible;
+  }
+
+  /* ✅ CHANGED: on mobile flows-container falls back to natural height, no fixed scroll box */
+  .flows-container {
+    height: auto;
+    overflow-y: visible;
+    max-height: none;
+  }
+}
